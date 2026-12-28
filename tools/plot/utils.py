@@ -71,7 +71,7 @@ def plot_trainval(valuetracker_list, ax=None):
         ax.plot(valuetracker.x, y_smooth, line, color=color, label=label+'_smooth')
     return ax
 
-def subplots(ncols=1, nrows=1, axsize=None, **kwargs):
+def subplots(nrows=1, ncols=1, axsize=None, **kwargs):
     """same with plt.subplots, but axsize=(w, h) sets per-axes size; figsize = (w*ncols, h*nrows)."""
     if axsize is not None:
         if 'figsize' in kwargs and kwargs['figsize'] is not None:

@@ -133,6 +133,15 @@ def unique_isclose(ar, rtol=1e-05, atol=1e-08, return_index=False, return_invers
         return unique, counts
 
     return unique
+    
+def isint(value):
+    """True if value (scalar or array) holds only whole numbers, e.g. 250 or 250.0. nan and inf give False"""
+    value = np.asarray(value)
+    if np.issubdtype(value.dtype, np.integer):
+        return True
+    if value.ndim == 0:
+        return value.item().is_integer()  # float.is_integer
+    return bool(np.all(np.isfinite(value) & (np.floor(value) == value)))
 
 def merge_dict(ld):
     '''
